@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="i am a figure"
-run/main_scene="uid://dvl4ga3xb7pt7"
+run/main_scene="uid://cbu4wrsw5b2y7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,11 +19,11 @@ config/icon="res://icon.svg"
 
 Events="*uid://cm1r8uijpobwn"
 Globals="*uid://pn7slqq4vbes"
+LevelManager="*uid://bso2gou586xyj"
 
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [importer_defaults]
 
@@ -87,9 +87,11 @@ switch_hero={
 
 2d_physics/layer_1="игрок"
 2d_physics/layer_2="земля"
-2d_physics/layer_3="коробка"
+2d_physics/layer_3="квадрат"
 2d_physics/layer_4="активные"
 2d_physics/layer_5="круг"
+2d_physics/layer_6="треугольник"
+2d_physics/layer_7="грязь"
 
 [physics]
 
@@ -97,6 +99,7 @@ switch_hero={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=2
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

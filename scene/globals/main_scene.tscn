@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://djhdiuls3xd4"]
+
+[ext_resource type="PackedScene" uid="uid://c6s5prrlhoqx1" path="res://scene/levels_environment/bg.tscn" id="1_o182o"]
+[ext_resource type="Script" uid="uid://dbk4gpbr76xqd" path="res://code/UI/main_scene.gd" id="1_xsq5t"]
+[ext_resource type="Texture2D" uid="uid://dcclm8iuv1kpu" path="res://assets/background/logo.png" id="2_dykdk"]
+[ext_resource type="Texture2D" uid="uid://gyurfegjdysp" path="res://assets/UI/Group 104.png" id="3_m0l80"]
+[ext_resource type="Texture2D" uid="uid://ctktsdttorydm" path="res://assets/UI/Group 99.png" id="4_vd40k"]
+[ext_resource type="Texture2D" uid="uid://d3wgrm2xx1u0m" path="res://assets/UI/Group 102.png" id="5_vd40k"]
+[ext_resource type="Texture2D" uid="uid://v8my8wns0w2d" path="res://assets/UI/UI_button.png" id="6_myvyr"]
+[ext_resource type="Texture2D" uid="uid://dnhks2w3i1kmc" path="res://assets/UI/Group 105.png" id="6_vrj01"]
+[ext_resource type="Texture2D" uid="uid://cus0hmbmoplvo" path="res://assets/UI/Group 101.png" id="7_myvyr"]
+[ext_resource type="Texture2D" uid="uid://dowmoctl5xsv5" path="res://assets/UI/Group 103.png" id="8_xsq5t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_54pov"]
+texture = ExtResource("3_m0l80")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b8mkl"]
+texture = ExtResource("4_vd40k")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k2txx"]
+texture = ExtResource("5_vd40k")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0q3d"]
+atlas = ExtResource("6_myvyr")
+region = Rect2(3200, 0, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xsq5t"]
+texture = SubResource("AtlasTexture_k0q3d")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lntih"]
+atlas = ExtResource("6_myvyr")
+region = Rect2(3200, 639, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0q3d"]
+texture = SubResource("AtlasTexture_lntih")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uauom"]
+atlas = ExtResource("6_myvyr")
+region = Rect2(3200, 1280, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1laif"]
+texture = SubResource("AtlasTexture_uauom")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1fkf7"]
+texture = ExtResource("6_vrj01")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vrj01"]
+texture = ExtResource("7_myvyr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_myvyr"]
+texture = ExtResource("8_xsq5t")
+
+[node name="main_scene" type="CanvasLayer" unique_id=1449630859]
+script = ExtResource("1_xsq5t")
+
+[node name="bg" parent="." unique_id=390580329 instance=ExtResource("1_o182o")]
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=311079988]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1961185566]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=214257916]
+custom_maximum_size = Vector2(490, 200)
+layout_mode = 2
+texture = ExtResource("2_dykdk")
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=1068068741]
+layout_mode = 2
+
+[node name="play" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer" unique_id=210840973]
+custom_minimum_size = Vector2(175, 75)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_54pov")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_b8mkl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_k2txx")
+
+[node name="CenterContainer3" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=392174215]
+layout_mode = 2
+
+[node name="levels" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer3" unique_id=1367636130]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_xsq5t")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k0q3d")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1laif")
+
+[node name="CenterContainer2" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=1541489384]
+layout_mode = 2
+
+[node name="quit" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer2" unique_id=1559686619]
+custom_minimum_size = Vector2(175, 75)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_1fkf7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vrj01")
+theme_override_styles/hover = SubResource("StyleBoxTexture_myvyr")
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/CenterContainer/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/CenterContainer3/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/CenterContainer2/quit" to="." method="_on_quit_pressed"]

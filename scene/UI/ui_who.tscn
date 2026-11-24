@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ce5pu3aqvx5hc"]
+
+[ext_resource type="Texture2D" uid="uid://wv7jivbelem6" path="res://assets/UI/who.png" id="1_bcndk"]
+[ext_resource type="Script" uid="uid://dmrhprj4cb5pd" path="res://code/UI/ui_who.gd" id="2_y1u48"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1u48"]
+atlas = ExtResource("1_bcndk")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g1bb"]
+atlas = ExtResource("1_bcndk")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_54pov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1u48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g1bb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="UI_who" type="AnimatedSprite2D" unique_id=1259728023]
+sprite_frames = SubResource("SpriteFrames_54pov")
+autoplay = "default"
+frame = 1
+frame_progress = 0.19146807
+script = ExtResource("2_y1u48")

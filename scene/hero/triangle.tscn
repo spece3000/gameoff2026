@@ -3,23 +3,37 @@
 [ext_resource type="Script" uid="uid://4ysj1g2juxnt" path="res://code/hero/square.gd" id="1_oo185"]
 [ext_resource type="Texture2D" uid="uid://h476kqprn5fo" path="res://assets/hero/triangle_figure.png" id="2_c4pbp"]
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_o6w6n"]
-points = PackedVector2Array(133, 104, -128, 106, -18, -99, 23, -97)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oo185"]
+radius = 22.320507
+height = 241.86533
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6gcg4"]
+radius = 25.0
+height = 259.99997
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c4pbp"]
-radius = 27.0
-height = 228.0
+radius = 22.320509
+height = 241.86533
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=749853199]
-collision_layer = 4
+scale = Vector2(0.2, 0.2)
+collision_layer = 32
 script = ExtResource("1_oo185")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1628190011]
 texture = ExtResource("2_c4pbp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=891305910]
-shape = SubResource("ConvexPolygonShape2D_o6w6n")
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="." unique_id=111851792]
+position = Vector2(-55.000015, 0)
+rotation = 0.5235988
+shape = SubResource("CapsuleShape2D_oo185")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=681867819]
-position = Vector2(0, -2)
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="." unique_id=1199177052]
+position = Vector2(-3.1263883e-13, 95)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_6gcg4")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="." unique_id=393617154]
+position = Vector2(55, 4.7683716e-07)
+rotation = 2.6179938
 shape = SubResource("CapsuleShape2D_c4pbp")

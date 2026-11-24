@@ -3,10 +3,15 @@
 [ext_resource type="Script" uid="uid://4ysj1g2juxnt" path="res://code/hero/square.gd" id="1_6hmxa"]
 [ext_resource type="Texture2D" uid="uid://bxhbr81eqcpel" path="res://assets/hero/square_figure.png" id="2_6hmxa"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4edpx"]
-size = Vector2(250, 252)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sol3m"]
+radius = 62.0
+height = 246.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3084l"]
+size = Vector2(143, 244)
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=749853199]
+scale = Vector2(0.2, 0.2)
 collision_layer = 4
 script = ExtResource("1_6hmxa")
 
@@ -14,4 +19,13 @@ script = ExtResource("1_6hmxa")
 texture = ExtResource("2_6hmxa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=891305910]
-shape = SubResource("RectangleShape2D_4edpx")
+position = Vector2(-59, 0)
+shape = SubResource("CapsuleShape2D_sol3m")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1936161236]
+position = Vector2(60, 1)
+shape = SubResource("CapsuleShape2D_sol3m")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=541784375]
+position = Vector2(-3.5, -1)
+shape = SubResource("RectangleShape2D_3084l")

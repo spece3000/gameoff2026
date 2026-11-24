@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bewgb7i5hfue1"]
+
+[ext_resource type="FontFile" uid="uid://w88amnj7vwc7" path="res://assets/fonts/IgrunokSPDemo-Black.otf" id="1_1nud0"]
+[ext_resource type="Texture2D" uid="uid://v8my8wns0w2d" path="res://assets/UI/UI_button.png" id="2_hwubn"]
+[ext_resource type="Script" uid="uid://bm7pgrs7l7ymq" path="res://code/UI/levels_select_button.gd" id="3_hwubn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8mkl"]
+atlas = ExtResource("2_hwubn")
+region = Rect2(0, 0, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_54pov"]
+texture = SubResource("AtlasTexture_b8mkl")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry83w"]
+atlas = ExtResource("2_hwubn")
+region = Rect2(0, 639, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ppik2"]
+texture = SubResource("AtlasTexture_ry83w")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1txp"]
+atlas = ExtResource("2_hwubn")
+region = Rect2(0, 1280, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v3pne"]
+texture = SubResource("AtlasTexture_u1txp")
+
+[node name="levels_select_button" type="Button" unique_id=1749795507]
+custom_minimum_size = Vector2(75, 75)
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_1nud0")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxTexture_54pov")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ppik2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v3pne")
+script = ExtResource("3_hwubn")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

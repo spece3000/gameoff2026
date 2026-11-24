@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://dnb6v17t0qyno"]
+
+[ext_resource type="Script" uid="uid://dd0ov631paeuq" path="res://code/UI/ui.gd" id="1_6xvwp"]
+[ext_resource type="FontFile" uid="uid://w88amnj7vwc7" path="res://assets/fonts/IgrunokSPDemo-Black.otf" id="1_n02ol"]
+[ext_resource type="Texture2D" uid="uid://v8my8wns0w2d" path="res://assets/UI/UI_button.png" id="2_mg43c"]
+[ext_resource type="Texture2D" uid="uid://b36f0s70xtmqt" path="res://assets/UI/restart_base.png" id="3_4rvq1"]
+[ext_resource type="Texture2D" uid="uid://dkg3b74eonmyt" path="res://assets/UI/restart_press.png" id="4_6xvwp"]
+[ext_resource type="Texture2D" uid="uid://pgx3xooy1mti" path="res://assets/UI/restart_hover.png" id="5_5fsvp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jprc0"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(1918, 0, 642, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ultdp"]
+texture = SubResource("AtlasTexture_jprc0")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mg43c"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(1918, 640, 640, 643)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n02ol"]
+texture = SubResource("AtlasTexture_mg43c")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rvq1"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(1918, 1280, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0b5ew"]
+texture = SubResource("AtlasTexture_4rvq1")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xvwp"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(1278, 0, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mg43c"]
+texture = SubResource("AtlasTexture_6xvwp")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fsvp"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(1278, 639, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4rvq1"]
+texture = SubResource("AtlasTexture_5fsvp")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fo4ho"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(1278, 1280, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6xvwp"]
+texture = SubResource("AtlasTexture_fo4ho")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5fsvp"]
+texture = ExtResource("3_4rvq1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fo4ho"]
+texture = ExtResource("4_6xvwp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0c8b4"]
+texture = ExtResource("5_5fsvp")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8mkl"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(2560, -6, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_54pov"]
+texture = SubResource("AtlasTexture_b8mkl")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndlse"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(2560, 639, 640, 643)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qe3hg"]
+texture = SubResource("AtlasTexture_ndlse")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfcnn"]
+atlas = ExtResource("2_mg43c")
+region = Rect2(2560, 1280, 640, 640)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yobbg"]
+texture = SubResource("AtlasTexture_qfcnn")
+
+[node name="UI" type="CanvasLayer" unique_id=165215059]
+script = ExtResource("1_6xvwp")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1940369439]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=242815084]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2050621332]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=635698246]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_n02ol")
+theme_override_font_sizes/font_size = 32
+text = "1 to win"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1815972584]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="pause" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1175292309]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_ultdp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n02ol")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0b5ew")
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1364359927]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="pause_menu" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=106867884]
+visible = false
+layout_mode = 2
+
+[node name="home" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/pause_menu" unique_id=2052193387]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_mg43c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4rvq1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6xvwp")
+
+[node name="restart" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/pause_menu" unique_id=1101811965]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5fsvp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fo4ho")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0c8b4")
+
+[node name="play" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/pause_menu" unique_id=1198557770]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_54pov")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qe3hg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yobbg")
+
+[node name="win_menu" type="VBoxContainer" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=386845318]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer/win_menu" unique_id=954459020]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_n02ol")
+theme_override_font_sizes/font_size = 100
+text = "YOU WIN"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CenterContainer/win_menu" unique_id=416323821]
+layout_mode = 2
+
+[node name="home" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/win_menu/HBoxContainer" unique_id=1856867684]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_mg43c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4rvq1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6xvwp")
+
+[node name="restart" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/win_menu/HBoxContainer" unique_id=525194521]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5fsvp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fo4ho")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0c8b4")
+
+[node name="next_level" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/win_menu/HBoxContainer" unique_id=1467008499]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_54pov")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qe3hg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yobbg")
+
+[node name="lost_menu" type="VBoxContainer" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=803965417]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer/lost_menu" unique_id=1147548327]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_n02ol")
+theme_override_font_sizes/font_size = 100
+text = "YOU LOST"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CenterContainer/lost_menu" unique_id=816864553]
+layout_mode = 2
+
+[node name="home" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/lost_menu/HBoxContainer" unique_id=1838921641]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_mg43c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4rvq1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6xvwp")
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/CenterContainer/lost_menu/HBoxContainer" unique_id=1545149975]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="restart" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/lost_menu/HBoxContainer" unique_id=933593386]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5fsvp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fo4ho")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0c8b4")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/pause_menu/home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/pause_menu/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/pause_menu/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/win_menu/HBoxContainer/home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/win_menu/HBoxContainer/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/win_menu/HBoxContainer/next_level" to="." method="_on_next_level_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/lost_menu/HBoxContainer/home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/lost_menu/HBoxContainer/restart" to="." method="_on_restart_pressed"]

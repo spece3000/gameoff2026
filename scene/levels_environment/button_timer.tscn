@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bvrgsh1kxnvk8"]
+
+[ext_resource type="Script" uid="uid://bujutgl0471hf" path="res://code/environment/button_timer.gd" id="1_4n8tl"]
+[ext_resource type="Texture2D" uid="uid://v4wilpob61il" path="res://assets/environment/timer_button.png" id="1_ufw2d"]
+[ext_resource type="FontFile" uid="uid://w88amnj7vwc7" path="res://assets/fonts/IgrunokSPDemo-Black.otf" id="2_4n8tl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1rek"]
+atlas = ExtResource("1_ufw2d")
+region = Rect2(0, 0, 640, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2uhsr"]
+atlas = ExtResource("1_ufw2d")
+region = Rect2(640, 0, 640, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_54pov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1rek")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2uhsr")
+}],
+"loop": 1,
+"name": &"push",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54pov"]
+size = Vector2(354, 190)
+
+[node name="button_timer" type="Area2D" unique_id=1064823914]
+scale = Vector2(0.2, 0.2)
+collision_mask = 0
+script = ExtResource("1_4n8tl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1521435836]
+sprite_frames = SubResource("SpriteFrames_54pov")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1447685378]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_54pov")
+
+[node name="Label" type="Label" parent="." unique_id=57247502]
+offset_left = -51.0
+offset_top = 64.0
+offset_right = 51.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_4n8tl")
+theme_override_font_sizes/font_size = 100
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

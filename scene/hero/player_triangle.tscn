@@ -1,40 +1,40 @@
 [gd_scene format=3 uid="uid://2qn2q5203ppv"]
 
-[ext_resource type="Script" uid="uid://do4r8wamq3m0v" path="res://code/hero/player.gd" id="1_d03wm"]
+[ext_resource type="Script" uid="uid://cdv6f0skaiix2" path="res://code/hero/player_triangle.gd" id="1_kxsyq"]
 [ext_resource type="Texture2D" uid="uid://4e38f71052tx" path="res://assets/hero/triangle_anim.png" id="2_kxsyq"]
 [ext_resource type="PackedScene" uid="uid://r1fr7s5ao0q8" path="res://scene/hero/triangle.tscn" id="2_xxc0c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xxc0c"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(0, 320, 320, 320)
+region = Rect2(0, 322, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvyjw"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(320, 320, 320, 320)
+region = Rect2(320, 322, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kce85"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(640, 320, 320, 320)
+region = Rect2(640, 322, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sf7ip"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(960, 320, 320, 320)
+region = Rect2(960, 322, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ghvv6"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(1280, 320, 320, 320)
+region = Rect2(1280, 322, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qmj7e"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(1600, 320, 320, 320)
+region = Rect2(1600, 322, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxsyq"]
+atlas = ExtResource("2_kxsyq")
+region = Rect2(0, 1282, 320, 318)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8heph"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(0, 1280, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w8a3i"]
-atlas = ExtResource("2_kxsyq")
-region = Rect2(320, 1280, 320, 320)
+region = Rect2(320, 1282, 320, 318)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r4iai"]
 atlas = ExtResource("2_kxsyq")
@@ -60,45 +60,45 @@ region = Rect2(1280, 0, 320, 320)
 atlas = ExtResource("2_kxsyq")
 region = Rect2(1600, 0, 320, 320)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8a3i"]
+atlas = ExtResource("2_kxsyq")
+region = Rect2(0, 962, 320, 320)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_vy318"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(0, 960, 320, 320)
+region = Rect2(320, 962, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_weix6"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(320, 960, 320, 320)
+region = Rect2(640, 962, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0d84h"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(640, 960, 320, 320)
+region = Rect2(960, 962, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3siax"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(960, 960, 320, 320)
+region = Rect2(0, 642, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hlknm"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(0, 640, 320, 320)
+region = Rect2(320, 642, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0tf4"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(320, 640, 320, 320)
+region = Rect2(640, 642, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0n0i0"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(640, 640, 320, 320)
+region = Rect2(960, 642, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u0j85"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(960, 640, 320, 320)
+region = Rect2(1280, 642, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8bphv"]
 atlas = ExtResource("2_kxsyq")
-region = Rect2(1280, 640, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i1tqt"]
-atlas = ExtResource("2_kxsyq")
-region = Rect2(1600, 640, 320, 320)
+region = Rect2(1600, 642, 320, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2krap"]
 atlas = ExtResource("2_kxsyq")
@@ -135,10 +135,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8heph")
+"texture": SubResource("AtlasTexture_kxsyq")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_w8a3i")
+"texture": SubResource("AtlasTexture_8heph")
 }],
 "loop": 1,
 "name": &"fall",
@@ -169,6 +169,9 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_w8a3i")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_vy318")
 }, {
 "duration": 1.0,
@@ -176,15 +179,15 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0d84h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3siax")
 }],
 "loop": 1,
 "name": &"jump",
 "speed": 6.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3siax")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hlknm")
 }, {
@@ -199,9 +202,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8bphv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i1tqt")
 }],
 "loop": 1,
 "name": &"run",
@@ -219,58 +219,101 @@ animations = [{
 "speed": 6.0
 }]
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_4edpx"]
-custom_solver_bias = 1.0
-points = PackedVector2Array(55, 35, 1, -54, -56, 34, -34, 65, 36, 66)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ndlse"]
+radius = 35.999992
+height = 108.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kxsyq"]
+height = 107.674324
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xxc0c"]
+height = 107.674324
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d03wm"]
-size = Vector2(10, 24)
+size = Vector2(10, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qe3hg"]
 
 [node name="player_triangle" type="CharacterBody2D" unique_id=1977602338]
 scale = Vector2(0.5, 0.5)
+collision_layer = 33
 collision_mask = 255
-floor_max_angle = 1.2217305
-script = ExtResource("1_d03wm")
+floor_max_angle = 1.134464
+safe_margin = 0.001
+script = ExtResource("1_kxsyq")
 square_path = ExtResource("2_xxc0c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1238121943]
 scale = Vector2(0.4125, 0.4125)
 sprite_frames = SubResource("SpriteFrames_4edpx")
-animation = &"win"
+animation = &"down"
 autoplay = "idle"
+frame_progress = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355974198]
-shape = SubResource("ConvexPolygonShape2D_4edpx")
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="." unique_id=56454182]
+position = Vector2(0, 30.000008)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ndlse")
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1252781993]
-target_position = Vector2(52, 76)
-collision_mask = 17
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="." unique_id=872128371]
+position = Vector2(-21.999996, -3.9999924)
+rotation = 0.5235988
+shape = SubResource("CapsuleShape2D_kxsyq")
 
-[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=1613181073]
-target_position = Vector2(-54, 74)
-collision_mask = 17
-
-[node name="RayCast2D5" type="RayCast2D" parent="." unique_id=923660314]
-target_position = Vector2(0, 108)
-collision_mask = 17
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="." unique_id=1320740039]
+position = Vector2(22, -3.999999)
+rotation = 2.6179938
+shape = SubResource("CapsuleShape2D_xxc0c")
 
 [node name="RayCast2D3" type="RayCast2D" parent="." unique_id=1721545672]
-target_position = Vector2(-42, -79)
+target_position = Vector2(0, -72)
+collision_mask = 117
 
 [node name="RayCast2D4" type="RayCast2D" parent="." unique_id=388564314]
-target_position = Vector2(47, -79)
+target_position = Vector2(0, -72)
+collision_mask = 117
+
+[node name="RayCast2D6" type="RayCast2D" parent="." unique_id=7106218]
+target_position = Vector2(0, -72)
+collision_mask = 117
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1134513475]
 collision_layer = 0
 collision_mask = 16
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=632830668]
-position = Vector2(-54, 34)
+position = Vector2(-54, 41)
 shape = SubResource("RectangleShape2D_d03wm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1730294884]
-position = Vector2(54, 34)
+position = Vector2(54, 42)
 shape = SubResource("RectangleShape2D_d03wm")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1015344523]
+limit_left = 0
+limit_top = -700
+limit_bottom = 675
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=962162845]
+position = Vector2(44, 60)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_qe3hg")
+target_position = Vector2(7.6293945e-06, 90)
+collision_mask = 113
+
+[node name="ShapeCast2D2" type="ShapeCast2D" parent="." unique_id=792543849]
+position = Vector2(38, 28)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_qe3hg")
+target_position = Vector2(-74, 38.000004)
+collision_mask = 37
+
+[node name="ShapeCast2D3" type="ShapeCast2D" parent="." unique_id=1489213075]
+position = Vector2(-38, 26)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_qe3hg")
+target_position = Vector2(-72, -37.999996)
+collision_mask = 37
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
