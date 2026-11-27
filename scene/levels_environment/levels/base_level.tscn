@@ -6,13 +6,13 @@
 [ext_resource type="Script" uid="uid://cvg6d26m352vy" path="res://code/hero/switch.gd" id="3_23qrg"]
 [ext_resource type="Texture2D" uid="uid://dlqr371nyjlgr" path="res://assets/environment/tileset_dirt.png" id="4_rkkt7"]
 [ext_resource type="Texture2D" uid="uid://bdvobvbw1ia2s" path="res://assets/environment/tileset_ground_1.png" id="5_n8rdh"]
-[ext_resource type="PackedScene" uid="uid://bhqxik7wa0kk3" path="res://scene/hero/player.tscn" id="5_rkkt7"]
 [ext_resource type="Texture2D" uid="uid://c3igm18tyr6nh" path="res://assets/environment/tileset_ground_1-1.png" id="6_gpbh3"]
 [ext_resource type="PackedScene" uid="uid://d0jy3dda874wf" path="res://scene/hero/player_circle.tscn" id="6_mfeo0"]
+[ext_resource type="PackedScene" uid="uid://2qn2q5203ppv" path="res://scene/hero/player_triangle.tscn" id="7_gpbh3"]
 [ext_resource type="PackedScene" uid="uid://c6s5prrlhoqx1" path="res://scene/levels_environment/bg.tscn" id="7_mfeo0"]
+[ext_resource type="PackedScene" uid="uid://ders5cjq1fq0x" path="res://scene/levels_environment/height_up.tscn" id="8_gpbh3"]
 [ext_resource type="PackedScene" uid="uid://dnb6v17t0qyno" path="res://scene/UI/ui.tscn" id="11_n8rdh"]
-[ext_resource type="PackedScene" uid="uid://bvrgsh1kxnvk8" path="res://scene/levels_environment/button_timer.tscn" id="12_mfeo0"]
-[ext_resource type="PackedScene" uid="uid://csugqaby5unv1" path="res://scene/levels_environment/door.tscn" id="13_a8s3l"]
+[ext_resource type="PackedScene" uid="uid://5ttho3qsnigo" path="res://scene/levels_environment/height_down.tscn" id="13_mfeo0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0b6gc"]
 texture = ExtResource("1_kt5pb")
@@ -207,14 +207,12 @@ tile_set = SubResource("TileSet_4edpx")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=2147440622]
 script = ExtResource("3_23qrg")
-quantity_for_victory = 3
-right_edge = 1340
 
-[node name="player2" parent="Node2D" unique_id=1977602338 instance=ExtResource("6_mfeo0")]
-position = Vector2(63, 401)
+[node name="player" parent="Node2D" unique_id=1977602338 instance=ExtResource("6_mfeo0")]
+position = Vector2(106, 411)
 
-[node name="player" parent="Node2D" unique_id=1221740380 instance=ExtResource("5_rkkt7")]
-position = Vector2(149, 401)
+[node name="player_triangle" parent="Node2D" unique_id=767535287 instance=ExtResource("7_gpbh3")]
+position = Vector2(42, 398)
 
 [node name="ground" type="TileMapLayer" parent="." unique_id=1451602163]
 scale = Vector2(0.2, 0.2)
@@ -226,7 +224,7 @@ position = Vector2(-358, 130)
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="win" unique_id=1298685250]
-position = Vector2(1674, 218)
+position = Vector2(1628, 222)
 shape = SubResource("RectangleShape2D_4edpx")
 
 [node name="dead2" type="Area2D" parent="." unique_id=1259878358]
@@ -243,14 +241,13 @@ shape = SubResource("RectangleShape2D_nd315")
 position = Vector2(902, 352)
 enabled = false
 
-[node name="button_timer" parent="." unique_id=1064823914 instance=ExtResource("12_mfeo0")]
-position = Vector2(279, 417)
-collision_layer = 8
-collision_mask = 1
-time = 1
+[node name="height_up3" parent="." unique_id=698078114 instance=ExtResource("8_gpbh3")]
+position = Vector2(394.99994, 432)
+how = 2.0
 
-[node name="door" parent="." unique_id=1535569223 instance=ExtResource("13_a8s3l")]
-position = Vector2(426, 320)
+[node name="height_down" parent="." unique_id=2056082750 instance=ExtResource("13_mfeo0")]
+position = Vector2(235, 432)
+how = 0.5
 
 [connection signal="body_entered" from="win" to="Node2D" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="dead2" to="Node2D" method="_on_dead_body_entered"]
