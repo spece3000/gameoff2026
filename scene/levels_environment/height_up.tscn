@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ders5cjq1fq0x"]
 
 [ext_resource type="Script" uid="uid://df0f58o4ugir5" path="res://code/environment/height.gd" id="1_lg4u3"]
-[ext_resource type="Texture2D" uid="uid://c7jl733rti3fi" path="res://assets/environment/height.png" id="1_saxfh"]
+[ext_resource type="Texture2D" uid="uid://bfx5s0dvgw7v6" path="res://assets/environment/height.png" id="1_saxfh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lg4u3"]
 atlas = ExtResource("1_saxfh")
@@ -40,6 +40,7 @@ script = ExtResource("1_lg4u3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1410443295]
 sprite_frames = SubResource("SpriteFrames_12j5o")
+animation = &"inactive"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=240323708]

@@ -94,6 +94,21 @@ layout_mode = 2
 [node name="levels_select_button15" parent="MarginContainer/GridContainer" unique_id=1414071293 instance=ExtResource("3_ry83w")]
 layout_mode = 2
 
+[node name="levels_select_button16" parent="MarginContainer/GridContainer" unique_id=1552767219 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button17" parent="MarginContainer/GridContainer" unique_id=1785477914 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button18" parent="MarginContainer/GridContainer" unique_id=1905709860 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button19" parent="MarginContainer/GridContainer" unique_id=1464185163 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button20" parent="MarginContainer/GridContainer" unique_id=1459234569 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
 [node name="home" type="Button" parent="MarginContainer/GridContainer" unique_id=1062985140]
 custom_minimum_size = Vector2(75, 75)
 custom_maximum_size = Vector2(75, 75)

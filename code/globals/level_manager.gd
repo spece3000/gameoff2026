@@ -2,7 +2,7 @@ extends Node
 
 var current_level: int = 1
 var level_unlocked: int = 1
-var max_level: int = 15
+var max_level: int = 18
 
 const SAVE_PATH := "user://save.cfg"
 const SECTION := "progress"
@@ -39,7 +39,7 @@ func unlock_level(level_to_unlock: int) -> void:
 
 func load_level(level_to_load: int) -> String:
 	if level_to_load < 1 or level_to_load > max_level:
-		return ""
+		return "res://scene/levels_environment/levels/game_level_%d.tscn" % max_level
 	return "res://scene/levels_environment/levels/game_level_%d.tscn" % level_to_load
 
 func save_game() -> void:

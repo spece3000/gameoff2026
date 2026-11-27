@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://5ttho3qsnigo"]
 
 [ext_resource type="Script" uid="uid://df0f58o4ugir5" path="res://code/environment/height.gd" id="1_8v4vu"]
-[ext_resource type="Texture2D" uid="uid://c7jl733rti3fi" path="res://assets/environment/height.png" id="2_b3vml"]
+[ext_resource type="Texture2D" uid="uid://bfx5s0dvgw7v6" path="res://assets/environment/height.png" id="2_b3vml"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bopak"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3vml"]
 atlas = ExtResource("2_b3vml")
 region = Rect2(640, 160, 640, 160)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qmi25"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bopak"]
 atlas = ExtResource("2_b3vml")
 region = Rect2(640, 480, 640, 160)
 
@@ -15,7 +15,7 @@ region = Rect2(640, 480, 640, 160)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bopak")
+"texture": SubResource("AtlasTexture_b3vml")
 }],
 "loop": 1,
 "name": &"default",
@@ -23,7 +23,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qmi25")
+"texture": SubResource("AtlasTexture_bopak")
 }],
 "loop": 1,
 "name": &"inactive",
@@ -39,6 +39,7 @@ script = ExtResource("1_8v4vu")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1403921712]
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_12j5o")
+animation = &"inactive"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1095725425]

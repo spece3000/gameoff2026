@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var how : float = 0.0
+@export var how : float = 1.0
 @onready var anim = $AnimatedSprite2D
 var active := true
 

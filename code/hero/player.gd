@@ -178,7 +178,6 @@ func set_camera_on(on: bool) -> void:
 func change_menu(change):
 	is_menu_open = change
 
-
 func increase_growth(how, id):
 	if player_id == id and !is_win:
 		figure_size = how

@@ -4,10 +4,25 @@
 [ext_resource type="PackedScene" uid="uid://bgcvig25au320" path="res://scene/levels_environment/background.tscn" id="2_23qrg"]
 [ext_resource type="Texture2D" uid="uid://duuctsu40tmvl" path="res://assets/environment/active_environment.png" id="2_q8okn"]
 [ext_resource type="Script" uid="uid://cvg6d26m352vy" path="res://code/hero/switch.gd" id="3_23qrg"]
+[ext_resource type="Texture2D" uid="uid://c2y0ppeyjxklt" path="res://assets/environment/where.png" id="4_23qrg"]
 [ext_resource type="Texture2D" uid="uid://dlqr371nyjlgr" path="res://assets/environment/tileset_dirt.png" id="4_rkkt7"]
 [ext_resource type="Texture2D" uid="uid://bdvobvbw1ia2s" path="res://assets/environment/tileset_ground_1.png" id="5_n8rdh"]
 [ext_resource type="Texture2D" uid="uid://c3igm18tyr6nh" path="res://assets/environment/tileset_ground_1-1.png" id="6_gpbh3"]
 [ext_resource type="PackedScene" uid="uid://dnb6v17t0qyno" path="res://scene/UI/ui.tscn" id="11_n8rdh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rkkt7"]
+texture = ExtResource("4_23qrg")
+texture_region_size = Vector2i(320, 320)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j35me"]
 texture = ExtResource("2_q8okn")
@@ -24,10 +39,13 @@ texture_region_size = Vector2i(320, 320)
 3:2/0 = 0
 4:2/0 = 0
 5:2/0 = 0
+4:0/0 = 0
+3:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_4edpx"]
 tile_size = Vector2i(320, 320)
 sources/1 = SubResource("TileSetAtlasSource_j35me")
+sources/0 = SubResource("TileSetAtlasSource_rkkt7")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_naci6"]
 texture = ExtResource("4_rkkt7")
