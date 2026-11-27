@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ders5cjq1fq0x"]
+
+[ext_resource type="Script" uid="uid://df0f58o4ugir5" path="res://code/environment/height.gd" id="1_lg4u3"]
+[ext_resource type="Texture2D" uid="uid://c7jl733rti3fi" path="res://assets/environment/height.png" id="1_saxfh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lg4u3"]
+atlas = ExtResource("1_saxfh")
+region = Rect2(0, 160, 640, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dr70k"]
+atlas = ExtResource("1_saxfh")
+region = Rect2(0, 480, 640, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_12j5o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lg4u3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dr70k")
+}],
+"loop": 1,
+"name": &"inactive",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12j5o"]
+size = Vector2(388, 118)
+
+[node name="height_up" type="Area2D" unique_id=566370967]
+scale = Vector2(0.2, 0.2)
+collision_layer = 8
+script = ExtResource("1_lg4u3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1410443295]
+sprite_frames = SubResource("SpriteFrames_12j5o")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=240323708]
+position = Vector2(4, 12)
+shape = SubResource("RectangleShape2D_12j5o")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

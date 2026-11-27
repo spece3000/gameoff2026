@@ -39,6 +39,7 @@ func _ready() -> void:
 	Events.all_win.connect(all_win)
 	Events.who_active.connect(get_node_active)
 	Events.open_menu.connect(change_menu)
+	Events.heigh_entered.connect(increase_growth)
 
 func can_jump() -> bool:
 	return true
@@ -176,3 +177,9 @@ func set_camera_on(on: bool) -> void:
 
 func change_menu(change):
 	is_menu_open = change
+
+
+func increase_growth(how, id):
+	if player_id == id and !is_win:
+		figure_size = how
+		scale = scale * figure_size
