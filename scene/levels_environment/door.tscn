@@ -18,9 +18,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b8mkl"]
-radius = 54.0
-height = 639.99994
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxsyq"]
+size = Vector2(92.500015, 640.0001)
 
 [node name="door" type="AnimatableBody2D" unique_id=1535569223]
 scale = Vector2(0.4, 0.4)
@@ -32,4 +31,6 @@ script = ExtResource("1_m78hl")
 sprite_frames = SubResource("SpriteFrames_54pov")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872658045]
-shape = SubResource("CapsuleShape2D_b8mkl")
+position = Vector2(1.2499995, -2.5000663)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_kxsyq")

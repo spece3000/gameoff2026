@@ -2,17 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://xdyyb8cthqhi" path="res://assets/UI/tutorial.png" id="1_e220n"]
 [ext_resource type="Script" uid="uid://3udsouf0jk57" path="res://code/environment/base_level.gd" id="1_nstpc"]
+[ext_resource type="PackedScene" uid="uid://bgcvig25au320" path="res://scene/levels_environment/background.tscn" id="2_co8nu"]
 [ext_resource type="PackedScene" uid="uid://dnb6v17t0qyno" path="res://scene/UI/ui.tscn" id="2_egvsx"]
 [ext_resource type="Texture2D" uid="uid://8710l85eraj4" path="res://assets/environment/table.png" id="2_nstpc"]
 [ext_resource type="Texture2D" uid="uid://duuctsu40tmvl" path="res://assets/environment/active_environment.png" id="3_egvsx"]
 [ext_resource type="Script" uid="uid://cvg6d26m352vy" path="res://code/hero/switch.gd" id="4_co8nu"]
 [ext_resource type="PackedScene" uid="uid://bhqxik7wa0kk3" path="res://scene/hero/player.tscn" id="5_vkedb"]
+[ext_resource type="Texture2D" uid="uid://c2y0ppeyjxklt" path="res://assets/environment/where.png" id="6_co8nu"]
 [ext_resource type="PackedScene" uid="uid://2qn2q5203ppv" path="res://scene/hero/player_triangle.tscn" id="6_o7y5u"]
 [ext_resource type="PackedScene" uid="uid://d0jy3dda874wf" path="res://scene/hero/player_circle.tscn" id="7_ul0hc"]
 [ext_resource type="Texture2D" uid="uid://dlqr371nyjlgr" path="res://assets/environment/tileset_dirt.png" id="8_4uqrd"]
 [ext_resource type="Texture2D" uid="uid://bdvobvbw1ia2s" path="res://assets/environment/tileset_ground_1.png" id="9_mdvcj"]
 [ext_resource type="Texture2D" uid="uid://c3igm18tyr6nh" path="res://assets/environment/tileset_ground_1-1.png" id="10_os2ih"]
-[ext_resource type="PackedScene" uid="uid://c6s5prrlhoqx1" path="res://scene/levels_environment/bg.tscn" id="11_d00yp"]
 [ext_resource type="PackedScene" uid="uid://gj8ojtwfvl2s" path="res://scene/levels_environment/button.tscn" id="12_cmllg"]
 [ext_resource type="PackedScene" uid="uid://csugqaby5unv1" path="res://scene/levels_environment/door.tscn" id="13_6d5da"]
 [ext_resource type="PackedScene" uid="uid://diy8h4guxvgfl" path="res://scene/hero/circle.tscn" id="14_n03lg"]
@@ -96,10 +97,6 @@ texture_region_size = Vector2i(320, 320)
 1:10/0 = 0
 6:10/0 = 0
 7:10/0 = 0
-0:11/0 = 0
-1:11/0 = 0
-6:11/0 = 0
-7:11/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wg4jq"]
 texture = ExtResource("2_nstpc")
@@ -144,12 +141,25 @@ texture_region_size = Vector2i(320, 320)
 1:5/0 = 0
 6:5/0 = 0
 7:5/0 = 0
-5:4/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_54pov"]
 tile_size = Vector2i(320, 320)
 sources/0 = SubResource("TileSetAtlasSource_0b6gc")
 sources/1 = SubResource("TileSetAtlasSource_wg4jq")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vkedb"]
+texture = ExtResource("6_co8nu")
+texture_region_size = Vector2i(320, 320)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j35me"]
 texture = ExtResource("3_egvsx")
@@ -170,6 +180,7 @@ texture_region_size = Vector2i(320, 320)
 [sub_resource type="TileSet" id="TileSet_4edpx"]
 tile_size = Vector2i(320, 320)
 sources/1 = SubResource("TileSetAtlasSource_j35me")
+sources/0 = SubResource("TileSetAtlasSource_vkedb")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_naci6"]
 texture = ExtResource("8_4uqrd")
@@ -244,20 +255,23 @@ size = Vector2(200, 30)
 [node name="game_level_6" type="Node2D" unique_id=1024245409]
 script = ExtResource("1_nstpc")
 
+[node name="background" parent="." unique_id=1913849304 instance=ExtResource("2_co8nu")]
+position = Vector2(556, 356)
+
 [node name="UI" parent="." unique_id=165215059 instance=ExtResource("2_egvsx")]
 
 [node name="tutorial" type="TileMapLayer" parent="." unique_id=1953108545]
 scale = Vector2(0.15, 0.15)
-tile_map_data = PackedByteArray("AAATAAQAAQAAAAAAAAATAAUAAQAAAAEAAAATAAYAAQAAAAIAAAATAAcAAQAAAAMAAAATAAgAAQAAAAQAAAATAAkAAQAAAAUAAAAUAAQAAQABAAAAAAAUAAUAAQABAAEAAAAUAAYAAQABAAIAAAAUAAcAAQABAAMAAAAUAAgAAQABAAQAAAAUAAkAAQABAAUAAAAVAAQAAQACAAAAAAAVAAUAAQACAAEAAAAVAAYAAQACAAIAAAAVAAcAAQACAAMAAAAWAAQAAQADAAAAAAAWAAUAAQADAAEAAAAWAAYAAQADAAIAAAAWAAcAAQADAAMAAAAXAAQAAQAEAAAAAAAXAAUAAQAEAAEAAAAXAAYAAQAEAAIAAAAXAAcAAQAEAAMAAAAYAAQAAQAFAAAAAAAYAAUAAQAFAAEAAAAYAAYAAQAFAAIAAAAYAAcAAQAFAAMAAAAYAAgAAQAFAAQAAAAZAAQAAQAGAAAAAAAZAAUAAQAGAAEAAAAZAAYAAQAGAAIAAAAZAAcAAQAGAAMAAAAZAAgAAQAGAAQAAAAZAAkAAQAGAAUAAAAaAAQAAQAHAAAAAAAaAAUAAQAHAAEAAAAaAAYAAQAHAAIAAAAaAAcAAQAHAAMAAAAaAAgAAQAHAAQAAAAaAAkAAQAHAAUAAAA=")
+tile_map_data = PackedByteArray("AAATAAQAAAAAAAYAAAATAAUAAAAAAAcAAAATAAYAAAAAAAgAAAATAAcAAAAAAAkAAAATAAgAAAAAAAoAAAATAAkAAQAAAAUAAAAUAAQAAAABAAYAAAAUAAUAAAABAAcAAAAUAAYAAAABAAgAAAAUAAcAAAABAAkAAAAUAAgAAAABAAoAAAAUAAkAAQABAAUAAAAVAAQAAAACAAYAAAAVAAUAAAACAAcAAAAVAAYAAAACAAgAAAAVAAcAAAACAAkAAAAWAAQAAAADAAYAAAAWAAUAAAADAAcAAAAWAAYAAAADAAgAAAAWAAcAAAADAAkAAAAXAAQAAAAEAAYAAAAXAAUAAAAEAAcAAAAXAAYAAAAEAAgAAAAXAAcAAAAEAAkAAAAYAAQAAAAFAAYAAAAYAAUAAAAFAAcAAAAYAAYAAAAFAAgAAAAYAAcAAAAFAAkAAAAYAAgAAQAFAAQAAAAZAAQAAAAGAAYAAAAZAAUAAAAGAAcAAAAZAAYAAAAGAAgAAAAZAAcAAAAGAAkAAAAZAAgAAAAGAAoAAAAZAAkAAQAGAAUAAAAaAAQAAAAHAAYAAAAaAAUAAAAHAAcAAAAaAAYAAAAHAAgAAAAaAAcAAAAHAAkAAAAaAAgAAAAHAAoAAAAaAAkAAQAHAAUAAAA=")
 tile_set = SubResource("TileSet_54pov")
 
 [node name="active_environment" type="TileMapLayer" parent="." unique_id=928354847]
 scale = Vector2(0.2, 0.2)
-tile_map_data = PackedByteArray("AAAbAAQAAQAAAAAAAAAbAAUAAQAAAAEAAAAbAAYAAQAAAAIAAAAcAAQAAQABAAAAAAAcAAUAAQABAAEAAAA=")
+tile_map_data = PackedByteArray("AAAbAAQAAQAAAAAAAAAbAAUAAQAAAAEAAAAbAAYAAQAAAAIAAAAcAAQAAQABAAAAAAAcAAUAAQABAAEAAAAQAAEAAAACAAAAAAAQAAIAAAACAAEAAAARAAEAAAADAAAAAAARAAIAAAADAAEAAAASAAEAAAAEAAAAAAASAAIAAAAEAAEAAAA=")
 tile_set = SubResource("TileSet_4edpx")
 
 [node name="rigit" parent="." unique_id=210142197 instance=ExtResource("14_n03lg")]
-position = Vector2(1365, 417)
+position = Vector2(1339, 418)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=2147440622]
 script = ExtResource("4_co8nu")
@@ -265,10 +279,10 @@ quantity_for_victory = 1
 right_edge = 1850
 
 [node name="player2" parent="Node2D" unique_id=52715939 instance=ExtResource("5_vkedb")]
-position = Vector2(760, 406)
+position = Vector2(761, 409)
 
 [node name="player_triangle3" parent="Node2D" unique_id=543223517 instance=ExtResource("6_o7y5u")]
-position = Vector2(829, 403)
+position = Vector2(846, 409)
 
 [node name="player_triangle" parent="Node2D" unique_id=1977602338 instance=ExtResource("6_o7y5u")]
 position = Vector2(67, 220)
@@ -295,8 +309,6 @@ collision_layer = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dead2" unique_id=710867426]
 position = Vector2(-349, 424)
 shape = SubResource("RectangleShape2D_nd315")
-
-[node name="bg" parent="." unique_id=390580329 instance=ExtResource("11_d00yp")]
 
 [node name="button" parent="." unique_id=431707539 instance=ExtResource("12_cmllg")]
 position = Vector2(1467, 416)

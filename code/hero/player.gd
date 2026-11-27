@@ -9,6 +9,7 @@ var action_performed: bool = false
 var is_win = false
 var check := true
 var is_menu_open := false
+var audio_check := false
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -420.0
@@ -18,16 +19,18 @@ const JUMP_VELOCITY = -420.0
 @export var figure_size: float = 1.0
 
 @onready var on_player = $ShapeCast2D
-@onready var on_player_up = $RayCast2D3
-@onready var on_player_up2 = $RayCast2D4
-@onready var on_player_up3 = $RayCast2D6
+@onready var on_player_up = $ShapeCast2D_up
 
 @onready var action_manager = get_parent()
 @export var player_id := 1
 
-var balls_in_area: Array[RigidBody2D] = []
-
 var is_transitioning := false
+
+@onready var audio = $AudioStreamPlayer2D
+var sound_jump = preload("res://assets/audio/jump.wav")
+var sound_move = preload("res://assets/audio/move.wav")
+var sound_down = preload("res://assets/audio/down.wav")
+var sound_switch = preload("res://assets/audio/switch.wav")
 
 func _ready() -> void:
 	scale = scale * figure_size
@@ -45,21 +48,28 @@ func can_move() -> bool:
 
 func _physics_process(delta: float) -> void:
 	var is_active = action_manager.active
+	var _quantity = action_manager.quantity_hero
 	
 	if is_menu_open:
 		velocity.x = 0
 	
 	if is_active == player_id and !is_menu_open:
-		if Input.is_action_just_pressed("jump") and can_jump() and !is_win and is_on_floor() and !on_player.is_colliding() and !on_player_up.is_colliding() and !on_player_up2.is_colliding()  and !on_player_up3.is_colliding():
+		if Input.is_action_just_pressed("jump") and can_jump() and !is_win and is_on_floor() and !on_player.is_colliding() and !on_player_up.is_colliding():
 			velocity.y = JUMP_VELOCITY
 			anim.play("jump")
+			if Globals.music_on:
+				audio.stream = sound_jump
+				audio.play()
 		if velocity.y > 0:
 			anim.play("fall")
 		
 		var direction := Input.get_axis("left", "right")
-		if direction and !on_player_up.is_colliding() and !on_player_up2.is_colliding() and can_move() and !on_player_up3.is_colliding():
+		if direction and !on_player_up.is_colliding() and can_move():
 			velocity.x = direction * SPEED
 			if velocity.y == 0 and !is_win:
+				if !audio.playing and Globals.music_on:
+					audio.stream = sound_move
+					audio.play()
 				anim.play("run")
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -86,22 +96,18 @@ func _physics_process(delta: float) -> void:
 						square.scale = scale - Vector2(0.3, 0.3) * figure_size
 					square.global_position.y = global_position.y + 8 * figure_size
 					square.global_position.x = global_position.x
+					var audio_square = AudioStreamPlayer2D.new()
+					audio_square.stream = preload("res://assets/audio/down.wav")
+					square.add_child(audio_square)
+					audio_square.finished.connect(audio_square.queue_free)
 					Events.hero_gone.emit(player_id)
 					add_sibling(square)
+					if Globals.music_on:
+						audio_square.play()
 					queue_free()
 		else:
 			hold_timer = 0.0
 			action_performed = false
-		
-		if direction != 0:
-			for ball in balls_in_area:
-				if not is_instance_valid(ball):
-					continue
-				var dir := ball.global_position - global_position
-				if dir.length() < 1.0:
-					continue
-				dir = dir.normalized()
-				ball.apply_central_force(dir * push_force)
 		
 		if is_win:
 			set_camera_on(false)
@@ -109,6 +115,7 @@ func _physics_process(delta: float) -> void:
 			anim.play("win")
 			set_collision_mask_value(4, false)
 			set_collision_layer_value(1, false)
+			set_collision_layer_value(8, false)
 			if check:
 				Events.hero_gone.emit(player_id)
 				check = false
@@ -125,16 +132,22 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	var current_dir := Input.get_axis("left", "right")
 	for i in get_slide_collision_count():
-			var collision = get_slide_collision(i)
-			var collider = collision.get_collider()
-			if collider is TileMapLayer:
-				continue
-			if collider.get_collision_layer_value(5) or collider.get_collision_layer_value(6):
-				var normal = collision.get_normal()
-				if normal.y > -0.4: 
-					if velocity.y < 0:
-						velocity.y = 0
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		var normal = collision.get_normal()
+		
+		if is_active == player_id and !is_menu_open and current_dir != 0 and collider is RigidBody2D:
+			var push_direction = -normal
+			collider.apply_central_impulse(push_direction * push_force * 0.1)
+			
+		if collider is TileMapLayer:
+			continue
+		if collider.get_collision_layer_value(5) or collider.get_collision_layer_value(6) or collider.get_collision_layer_value(8):
+			if normal.y > -0.4: 
+				if velocity.y < 0:
+					velocity.y = 0
 
 func win(active: int):
 	if player_id == active:
@@ -143,18 +156,16 @@ func win(active: int):
 func all_win():
 	is_win = true
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	balls_in_area.append(body)
-
-func _on_area_2d_body_exited(body: Node2D) -> void:
-	balls_in_area.erase(body)
-
 func get_node_active(act):
 	var who = preload("res://scene/UI/ui_who.tscn").instantiate()
 	if act == player_id:
 		who.scale = Vector2(0.7, 0.7)
 		who.position.y -= 100
+		who.z_index = 1000
 		add_child(who)
+		if Globals.music_on:
+			audio.stream = sound_switch
+			audio.play()
 	if is_win:
 		who.queue_free()
 

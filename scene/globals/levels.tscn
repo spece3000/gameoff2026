@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://23qlhn4uqxgg"]
 
 [ext_resource type="Script" uid="uid://cxugmhgeto55q" path="res://code/UI/levels.gd" id="1_ry83w"]
-[ext_resource type="PackedScene" uid="uid://c6s5prrlhoqx1" path="res://scene/levels_environment/bg.tscn" id="1_ujort"]
 [ext_resource type="Texture2D" uid="uid://v8my8wns0w2d" path="res://assets/UI/UI_button.png" id="2_n5mwc"]
+[ext_resource type="PackedScene" uid="uid://bgcvig25au320" path="res://scene/levels_environment/background.tscn" id="2_ry83w"]
 [ext_resource type="PackedScene" uid="uid://bewgb7i5hfue1" path="res://scene/UI/levels_select_button.tscn" id="3_ry83w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0b5ew"]
@@ -29,7 +29,8 @@ texture = SubResource("AtlasTexture_5fsvp")
 [node name="levels" type="CanvasLayer" unique_id=485928007]
 script = ExtResource("1_ry83w")
 
-[node name="bg" parent="." unique_id=390580329 instance=ExtResource("1_ujort")]
+[node name="background2" parent="." unique_id=1913849304 instance=ExtResource("2_ry83w")]
+position = Vector2(556, 356)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=645994083]
 anchors_preset = 15
@@ -66,16 +67,31 @@ layout_mode = 2
 [node name="levels_select_button6" parent="MarginContainer/GridContainer" unique_id=1452024712 instance=ExtResource("3_ry83w")]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="MarginContainer/GridContainer" unique_id=1175384743]
+[node name="levels_select_button7" parent="MarginContainer/GridContainer" unique_id=1784723712 instance=ExtResource("3_ry83w")]
 layout_mode = 2
 
-[node name="Control2" type="Control" parent="MarginContainer/GridContainer" unique_id=1417249837]
+[node name="levels_select_button8" parent="MarginContainer/GridContainer" unique_id=620968668 instance=ExtResource("3_ry83w")]
 layout_mode = 2
 
-[node name="Control3" type="Control" parent="MarginContainer/GridContainer" unique_id=540599490]
+[node name="levels_select_button9" parent="MarginContainer/GridContainer" unique_id=2081776384 instance=ExtResource("3_ry83w")]
 layout_mode = 2
 
-[node name="Control4" type="Control" parent="MarginContainer/GridContainer" unique_id=255395594]
+[node name="levels_select_button10" parent="MarginContainer/GridContainer" unique_id=177215936 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button11" parent="MarginContainer/GridContainer" unique_id=986428939 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button12" parent="MarginContainer/GridContainer" unique_id=1918444870 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button13" parent="MarginContainer/GridContainer" unique_id=869043212 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button14" parent="MarginContainer/GridContainer" unique_id=620218698 instance=ExtResource("3_ry83w")]
+layout_mode = 2
+
+[node name="levels_select_button15" parent="MarginContainer/GridContainer" unique_id=1414071293 instance=ExtResource("3_ry83w")]
 layout_mode = 2
 
 [node name="home" type="Button" parent="MarginContainer/GridContainer" unique_id=1062985140]

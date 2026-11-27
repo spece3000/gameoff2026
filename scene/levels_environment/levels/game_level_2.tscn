@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://slskox3wunlj"]
 
 [ext_resource type="Script" uid="uid://3udsouf0jk57" path="res://code/environment/base_level.gd" id="1_dgr7m"]
-[ext_resource type="Texture2D" uid="uid://xdyyb8cthqhi" path="res://assets/UI/tutorial.png" id="1_grank"]
+[ext_resource type="PackedScene" uid="uid://bgcvig25au320" path="res://scene/levels_environment/background.tscn" id="2_74ahu"]
 [ext_resource type="PackedScene" uid="uid://dnb6v17t0qyno" path="res://scene/UI/ui.tscn" id="2_s4nga"]
 [ext_resource type="Texture2D" uid="uid://duuctsu40tmvl" path="res://assets/environment/active_environment.png" id="2_sol3m"]
 [ext_resource type="Script" uid="uid://cvg6d26m352vy" path="res://code/hero/switch.gd" id="3_3084l"]
@@ -10,96 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dlqr371nyjlgr" path="res://assets/environment/tileset_dirt.png" id="5_cvmam"]
 [ext_resource type="Texture2D" uid="uid://bdvobvbw1ia2s" path="res://assets/environment/tileset_ground_1.png" id="6_esv18"]
 [ext_resource type="Texture2D" uid="uid://c3igm18tyr6nh" path="res://assets/environment/tileset_ground_1-1.png" id="7_wcihf"]
-[ext_resource type="PackedScene" uid="uid://c6s5prrlhoqx1" path="res://scene/levels_environment/bg.tscn" id="8_8076c"]
 [ext_resource type="PackedScene" uid="uid://r1fr7s5ao0q8" path="res://scene/hero/triangle.tscn" id="9_h1pb6"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0b6gc"]
-texture = ExtResource("1_grank")
-texture_region_size = Vector2i(320, 320)
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-7:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-6:4/0 = 0
-7:4/0 = 0
-0:5/0 = 0
-1:5/0 = 0
-6:5/0 = 0
-7:5/0 = 0
-0:6/0 = 0
-1:6/0 = 0
-2:6/0 = 0
-3:6/0 = 0
-4:6/0 = 0
-5:6/0 = 0
-6:6/0 = 0
-7:6/0 = 0
-0:7/0 = 0
-1:7/0 = 0
-2:7/0 = 0
-3:7/0 = 0
-4:7/0 = 0
-5:7/0 = 0
-6:7/0 = 0
-7:7/0 = 0
-0:8/0 = 0
-1:8/0 = 0
-2:8/0 = 0
-3:8/0 = 0
-4:8/0 = 0
-5:8/0 = 0
-6:8/0 = 0
-7:8/0 = 0
-0:9/0 = 0
-1:9/0 = 0
-2:9/0 = 0
-3:9/0 = 0
-4:9/0 = 0
-5:9/0 = 0
-6:9/0 = 0
-7:9/0 = 0
-0:10/0 = 0
-1:10/0 = 0
-6:10/0 = 0
-7:10/0 = 0
-0:11/0 = 0
-1:11/0 = 0
-6:11/0 = 0
-7:11/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_54pov"]
-tile_size = Vector2i(320, 320)
-sources/0 = SubResource("TileSetAtlasSource_0b6gc")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j35me"]
 texture = ExtResource("2_sol3m")
@@ -194,11 +105,10 @@ size = Vector2(200, 30)
 [node name="game_level_2" type="Node2D" unique_id=1024245409]
 script = ExtResource("1_dgr7m")
 
-[node name="UI" parent="." unique_id=165215059 instance=ExtResource("2_s4nga")]
+[node name="background" parent="." unique_id=1913849304 instance=ExtResource("2_74ahu")]
+position = Vector2(556, 356)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1953108545]
-scale = Vector2(0.15, 0.15)
-tile_set = SubResource("TileSet_54pov")
+[node name="UI" parent="." unique_id=165215059 instance=ExtResource("2_s4nga")]
 
 [node name="active_environment" type="TileMapLayer" parent="." unique_id=928354847]
 scale = Vector2(0.2, 0.2)
@@ -241,19 +151,17 @@ collision_layer = 8
 position = Vector2(738, 693)
 shape = SubResource("RectangleShape2D_nd315")
 
-[node name="bg" parent="." unique_id=390580329 instance=ExtResource("8_8076c")]
-
 [node name="StaticBody2D" parent="." unique_id=749853199 instance=ExtResource("9_h1pb6")]
 position = Vector2(615, 488)
 
 [node name="StaticBody2D2" parent="." unique_id=1184425631 instance=ExtResource("9_h1pb6")]
-position = Vector2(649, 453)
+position = Vector2(641, 443)
 
 [node name="StaticBody2D3" parent="." unique_id=2024941674 instance=ExtResource("9_h1pb6")]
-position = Vector2(684, 418)
+position = Vector2(669, 400)
 
 [node name="StaticBody2D4" parent="." unique_id=10732188 instance=ExtResource("9_h1pb6")]
-position = Vector2(719, 385)
+position = Vector2(697, 358)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=873110335]
 position = Vector2(569, 332)

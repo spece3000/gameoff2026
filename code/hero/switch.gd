@@ -8,6 +8,7 @@ var check := true
 var switching := false
 
 func _ready() -> void:
+	add_to_group("hero_manager")
 	Events.hero_gone.connect(change_quantity)
 	var hero_now = get_tree().get_nodes_in_group("hero")
 	quantity_hero = hero_now.size()
@@ -18,20 +19,42 @@ func _ready() -> void:
 		i += 1
 	Events.who_active.emit(active)
 	Events.quantity_victory_text.emit(quantity_for_victory)
+	MenuMusic.stop()
+	if !LevelMusic.playing:
+		LevelMusic.play()
+	if !Globals.music_on:
+		LevelMusic.stop()
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("switch_hero") and not switching and quantity_hero > 1:
 		var new_active = active + 1 if active != quantity_hero else 1
 		smooth_switch(active, new_active)
+	if Input.is_action_just_pressed("switch_hero_back") and not switching and quantity_hero > 1:
+		var new_active = quantity_hero if active == 1 else active - 1
+		smooth_switch(active, new_active)
 
 func change_quantity(id_gone: int):
+	var dead_hero = get_hero_by_id(id_gone)
+	var dead_cam: Camera2D = dead_hero.get_node("Camera2D") if dead_hero else null
+	var was_active: bool = (active == id_gone)
+
 	quantity_hero -= 1
-	var players = get_tree().get_nodes_in_group("hero")
-	for player in players:
-		if (player.player_id > id_gone):
+
+	if dead_hero:
+		dead_hero.player_id = -1
+
+	for player in get_tree().get_nodes_in_group("hero"):
+		if player.player_id > id_gone:
 			player.player_id -= 1
-		if active != quantity_hero:
-			active = 1
+
+	if was_active:
+		active = clampi(id_gone, 1, max(quantity_hero, 1))
+	else:
+		if active > id_gone:
+			active -= 1
+
+	Events.who_active.emit(active)
+
 	if quantity_hero <= 0 and quantity_for_victory != 0:
 		Events.lost.emit()
 	elif quantity_for_victory == 0:
@@ -39,7 +62,9 @@ func change_quantity(id_gone: int):
 		if check:
 			check = false
 			Events.final_win.emit()
-	Events.who_active.emit(active)
+
+	if was_active and quantity_hero > 0 and dead_cam and not switching:
+		smooth_switch_from_camera(dead_cam, active)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	quantity_for_victory -= 1
@@ -80,6 +105,35 @@ func smooth_switch(old_id: int, new_id: int) -> void:
 	new_cam.enabled = true
 	new_cam.make_current()
 	old_hero.is_transitioning = false
+	new_hero.is_transitioning = false
+	switching = false
+
+func smooth_switch_from_camera(from_cam: Camera2D, new_id: int) -> void:
+	var new_hero = get_hero_by_id(new_id)
+	if not new_hero:
+		return
+	var new_cam: Camera2D = new_hero.get_node("Camera2D")
+	var old_parent := from_cam.get_parent()
+	var saved := from_cam.global_position
+	switching = true
+	new_hero.is_transitioning = true
+	if old_parent:
+		old_parent.remove_child(from_cam)
+	add_child(from_cam)
+	from_cam.top_level = true
+	from_cam.position = saved
+	from_cam.enabled = true
+	from_cam.make_current()
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(from_cam, "position", new_cam.global_position, 0.35)
+	tween.tween_property(from_cam, "zoom", new_cam.zoom, 0.35)
+	await tween.finished
+	new_cam.enabled = true
+	new_cam.make_current()
+	from_cam.queue_free()
 	new_hero.is_transitioning = false
 	switching = false
 

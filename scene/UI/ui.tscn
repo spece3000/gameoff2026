@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b36f0s70xtmqt" path="res://assets/UI/restart_base.png" id="3_4rvq1"]
 [ext_resource type="Texture2D" uid="uid://dkg3b74eonmyt" path="res://assets/UI/restart_press.png" id="4_6xvwp"]
 [ext_resource type="Texture2D" uid="uid://pgx3xooy1mti" path="res://assets/UI/restart_hover.png" id="5_5fsvp"]
+[ext_resource type="AudioStream" uid="uid://q25frgdtj34x" path="res://assets/audio/win.wav" id="7_5fsvp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jprc0"]
 atlas = ExtResource("2_mg43c")
@@ -217,6 +218,9 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_5fsvp")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_fo4ho")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0c8b4")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=1281550025]
+stream = ExtResource("7_5fsvp")
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/pause" to="." method="_on_pause_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/pause_menu/home" to="." method="_on_home_pressed"]

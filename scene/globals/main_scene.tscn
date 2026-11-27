@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://djhdiuls3xd4"]
 
-[ext_resource type="PackedScene" uid="uid://c6s5prrlhoqx1" path="res://scene/levels_environment/bg.tscn" id="1_o182o"]
 [ext_resource type="Script" uid="uid://dbk4gpbr76xqd" path="res://code/UI/main_scene.gd" id="1_xsq5t"]
 [ext_resource type="Texture2D" uid="uid://dcclm8iuv1kpu" path="res://assets/background/logo.png" id="2_dykdk"]
+[ext_resource type="PackedScene" uid="uid://bgcvig25au320" path="res://scene/levels_environment/background.tscn" id="2_uauom"]
 [ext_resource type="Texture2D" uid="uid://gyurfegjdysp" path="res://assets/UI/Group 104.png" id="3_m0l80"]
 [ext_resource type="Texture2D" uid="uid://ctktsdttorydm" path="res://assets/UI/Group 99.png" id="4_vd40k"]
 [ext_resource type="Texture2D" uid="uid://d3wgrm2xx1u0m" path="res://assets/UI/Group 102.png" id="5_vd40k"]
 [ext_resource type="Texture2D" uid="uid://v8my8wns0w2d" path="res://assets/UI/UI_button.png" id="6_myvyr"]
 [ext_resource type="Texture2D" uid="uid://dnhks2w3i1kmc" path="res://assets/UI/Group 105.png" id="6_vrj01"]
 [ext_resource type="Texture2D" uid="uid://cus0hmbmoplvo" path="res://assets/UI/Group 101.png" id="7_myvyr"]
+[ext_resource type="Texture2D" uid="uid://bligwoinhb2sa" path="res://assets/UI/music_on_base.png" id="8_1laif"]
 [ext_resource type="Texture2D" uid="uid://dowmoctl5xsv5" path="res://assets/UI/Group 103.png" id="8_xsq5t"]
+[ext_resource type="Texture2D" uid="uid://nm2tntn8jsxq" path="res://assets/UI/music_off_base.png" id="9_uauom"]
+[ext_resource type="Texture2D" uid="uid://bdhbuemwto1yk" path="res://assets/UI/music_on_hover.png" id="10_2j6uq"]
+[ext_resource type="Texture2D" uid="uid://bah66iww4jvpc" path="res://assets/UI/music_off_hover.png" id="11_uauom"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_54pov"]
 texture = ExtResource("3_m0l80")
@@ -41,6 +45,34 @@ region = Rect2(3200, 1280, 640, 640)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1laif"]
 texture = SubResource("AtlasTexture_uauom")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lntih"]
+texture = ExtResource("8_1laif")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hdk5m"]
+texture = ExtResource("9_uauom")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2j6uq"]
+texture = ExtResource("10_2j6uq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_txad8"]
+texture = ExtResource("11_uauom")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_hdk5m"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2qgo8"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_cq3sq"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_dom2k"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_txad8"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_me55f"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_h5mp7"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_qm3l2"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1fkf7"]
 texture = ExtResource("6_vrj01")
 
@@ -53,7 +85,8 @@ texture = ExtResource("8_xsq5t")
 [node name="main_scene" type="CanvasLayer" unique_id=1449630859]
 script = ExtResource("1_xsq5t")
 
-[node name="bg" parent="." unique_id=390580329 instance=ExtResource("1_o182o")]
+[node name="background" parent="." unique_id=1913849304 instance=ExtResource("2_uauom")]
+position = Vector2(556, 356)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=311079988]
 anchors_preset = 15
@@ -85,12 +118,32 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_k2txx")
 [node name="CenterContainer3" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=392174215]
 layout_mode = 2
 
-[node name="levels" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer3" unique_id=1367636130]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/CenterContainer3" unique_id=1798646007]
+layout_mode = 2
+
+[node name="levels" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer3/HBoxContainer" unique_id=1367636130]
 custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_xsq5t")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_k0q3d")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1laif")
+
+[node name="CheckButton" type="CheckButton" parent="CenterContainer/VBoxContainer/CenterContainer3/HBoxContainer" unique_id=1024744818]
+custom_minimum_size = Vector2(75, 75)
+custom_maximum_size = Vector2(75, 75)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_lntih")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hdk5m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2j6uq")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_txad8")
+theme_override_icons/checked = SubResource("CanvasTexture_hdk5m")
+theme_override_icons/unchecked = SubResource("CanvasTexture_2qgo8")
+theme_override_icons/checked_disabled = SubResource("CanvasTexture_cq3sq")
+theme_override_icons/unchecked_disabled = SubResource("CanvasTexture_dom2k")
+theme_override_icons/checked_mirrored = SubResource("CanvasTexture_txad8")
+theme_override_icons/unchecked_mirrored = SubResource("CanvasTexture_me55f")
+theme_override_icons/checked_disabled_mirrored = SubResource("CanvasTexture_h5mp7")
+theme_override_icons/unchecked_disabled_mirrored = SubResource("CanvasTexture_qm3l2")
 
 [node name="CenterContainer2" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=1541489384]
 layout_mode = 2
@@ -103,5 +156,6 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_vrj01")
 theme_override_styles/hover = SubResource("StyleBoxTexture_myvyr")
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/CenterContainer/play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/CenterContainer3/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/CenterContainer3/HBoxContainer/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/CenterContainer3/HBoxContainer/CheckButton" to="." method="_on_check_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/CenterContainer2/quit" to="." method="_on_quit_pressed"]

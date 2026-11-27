@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://di2v04uknw643"]
+
+[ext_resource type="AudioStream" uid="uid://hcdtuc4m1ppj" path="res://assets/audio/button_UI.wav" id="1_wd7j3"]
+
+[node name="button_ui_sound" type="AudioStreamPlayer" unique_id=565199142]
+stream = ExtResource("1_wd7j3")
