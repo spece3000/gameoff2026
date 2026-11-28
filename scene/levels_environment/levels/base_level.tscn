@@ -131,8 +131,6 @@ tile_set = SubResource("TileSet_4edpx")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=2147440622]
 script = ExtResource("3_23qrg")
-quantity_for_victory = 1
-right_edge = 1340
 
 [node name="ground" type="TileMapLayer" parent="." unique_id=1451602163]
 scale = Vector2(0.2, 0.2)

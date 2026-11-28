@@ -145,7 +145,7 @@ quantity_for_victory = 1
 right_edge = 2365
 
 [node name="player" parent="Node2D" unique_id=1977602338 instance=ExtResource("7_krhw5")]
-position = Vector2(357, 411)
+position = Vector2(523, 411)
 figure_size = 0.5
 
 [node name="player2" parent="Node2D" unique_id=1527049954 instance=ExtResource("8_adxtw")]

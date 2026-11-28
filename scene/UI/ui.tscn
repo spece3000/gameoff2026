@@ -243,28 +243,29 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_fo4ho")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0c8b4")
 
 [node name="hint_menu" type="Panel" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=1985328474]
-visible = false
 custom_minimum_size = Vector2(500, 400)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_que0a")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/CenterContainer/hint_menu" unique_id=543689018]
+custom_maximum_size = Vector2(500, 400)
 layout_mode = 0
-offset_right = 100.0
-offset_bottom = 200.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_top = -66.0
+offset_right = 490.0
+offset_bottom = 266.0
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 150
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer/hint_menu/MarginContainer" unique_id=129936074]
+custom_maximum_size = Vector2(450, 350)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_n02ol")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 1
 
 [node name="play" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer/hint_menu" unique_id=1681589375]
