@@ -2,7 +2,7 @@ extends Node
 
 var current_level: int = 1
 var level_unlocked: int = 1
-var max_level: int = 18
+var max_level: int = 20
 
 const SAVE_PATH := "user://save.cfg"
 const SECTION := "progress"

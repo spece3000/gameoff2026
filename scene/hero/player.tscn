@@ -236,9 +236,8 @@ script = ExtResource("1_p8d51")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1238121943]
 scale = Vector2(0.4125, 0.4125)
 sprite_frames = SubResource("SpriteFrames_ewbn5")
-animation = &"down"
-autoplay = "idle"
-frame_progress = 1.0
+animation = &"win"
+autoplay = "win"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=52955093]
 position = Vector2(1, 3.5)
@@ -246,7 +245,7 @@ shape = SubResource("CapsuleShape2D_kbx6g")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1441522879]
 limit_left = 0
-limit_top = -700
+limit_top = -640
 limit_bottom = 675
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1418969187]

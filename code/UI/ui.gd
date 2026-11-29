@@ -6,12 +6,34 @@ extends CanvasLayer
 @onready var hint_menu = $MarginContainer/VBoxContainer/CenterContainer/hint_menu
 @onready var text_hint = $MarginContainer/VBoxContainer/CenterContainer/hint_menu/MarginContainer/Label
 @onready var audio_win = $AudioStreamPlayer2D
+var levels_hint = [
+"You can only jump on dead squares",
+"Move your square down a bit", 
+"The dead triangle will help you get out of the mud", 
+"Build a staircase out of squares in the right place", 
+"If there’s one circle, push it gently. if there are many, push harder", 
+"The triangle can carry the living, while the circle can walk on the dead", 
+"Four circles will be enough", 
+"Build a living staircase", 
+"The triangle can carry several", 
+"You’ll need to use the living circle’s special ability three times", 
+"Give the circle the right push", 
+"Push the circle off the button", 
+"Build a bridge", 
+"The pit is actually small", 
+"You need a living square", 
+"When you’re big enough, even a puddle won’t stop you", 
+"The triangle must be the biggest", 
+"Kill the big square", 
+"May God help you (P.S. It’s beatable)", 
+"Press Alt to skip the credits"]
 
 func _ready() -> void:
 	Events.quantity_victory_text.connect(change_text)
 	Events.lost.connect(open_lost_menu)
 	Events.final_win.connect(open_win_menu)
-	
+	Events.change_hint_final.connect(change_hint_final)
+	hint_message()
 
 func _on_pause_pressed() -> void:
 	if Globals.music_on:
@@ -64,14 +86,24 @@ func _on_next_level_pressed() -> void:
 		return
 	get_tree().change_scene_to_file.call_deferred(level_to_load)
 
-
 func _on_hint_pressed() -> void:
 	if Globals.music_on:
 		ButtonUiSound.play()
 	hint_menu.visible = true
 
-
 func _on_hint_hide_pressed() -> void:
 	if Globals.music_on:
 		ButtonUiSound.play()
 	hint_menu.visible = false
+
+func hint_message():
+	var what_levels : String = get_parent().name.trim_prefix("game_level_")
+	if not what_levels.is_valid_int():
+		text_hint.text = "strange level"
+	else:
+		for id in levels_hint.size():
+			if what_levels.to_int() - 1 == id:
+				text_hint.text = levels_hint[id]
+
+func change_hint_final():
+	text_hint.text = "You are a murderer"

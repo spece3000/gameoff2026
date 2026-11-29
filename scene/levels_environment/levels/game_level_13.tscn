@@ -120,7 +120,6 @@ tile_set = SubResource("TileSet_4edpx")
 [node name="Node2D" type="Node2D" parent="." unique_id=2147440622]
 script = ExtResource("5_gnlv7")
 quantity_for_victory = 1
-right_edge = 1340
 
 [node name="player" parent="Node2D" unique_id=369348249 instance=ExtResource("7_fnbho")]
 position = Vector2(245, 335)
@@ -180,14 +179,14 @@ shape = SubResource("RectangleShape2D_nd315")
 position = Vector2(575, 344)
 enabled = false
 
+[node name="rigit" parent="." unique_id=210142197 instance=ExtResource("11_5h6ts")]
+position = Vector2(524, 353)
+
 [node name="button" parent="." unique_id=431707539 instance=ExtResource("9_fnbho")]
 position = Vector2(1042.0001, 353.00003)
 
 [node name="door" parent="." unique_id=1535569223 instance=ExtResource("10_gnlv7")]
 position = Vector2(184, 257)
-
-[node name="rigit" parent="." unique_id=210142197 instance=ExtResource("11_5h6ts")]
-position = Vector2(528, 350)
 
 [connection signal="body_entered" from="win" to="Node2D" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="dead2" to="Node2D" method="_on_dead_body_entered"]

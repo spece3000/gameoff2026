@@ -123,7 +123,11 @@ func _physics_process(delta: float) -> void:
 	elif is_win:
 		anim.play("win")
 	else: 
-		set_camera_on(false)
+		if is_menu_open and is_active == player_id:
+			set_camera_on(true)
+			velocity.x = 0 
+		else:
+			set_camera_on(false)
 		anim.play("idle")
 	if not is_on_floor():
 		velocity += get_gravity() * delta

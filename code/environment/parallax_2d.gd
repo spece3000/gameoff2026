@@ -8,3 +8,6 @@ func _process(_delta):
 		autoscroll = Vector2.ZERO
 	else:
 		autoscroll = autoscroll_speed
+
+func position_standart():
+	position = Vector2(553.0, 353.0)

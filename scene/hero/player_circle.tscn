@@ -249,7 +249,7 @@ shape = SubResource("CapsuleShape2D_qvyjw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2143169690]
 limit_left = 0
-limit_top = -700
+limit_top = -640
 limit_bottom = 675
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=2092029894]

@@ -25,7 +25,7 @@ func _ready() -> void:
 	if !Globals.music_on:
 		LevelMusic.stop()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch_hero") and not switching and quantity_hero > 1:
 		var new_active = active + 1 if active != quantity_hero else 1
 		smooth_switch(active, new_active)
@@ -33,45 +33,56 @@ func _process(delta: float) -> void:
 		var new_active = quantity_hero if active == 1 else active - 1
 		smooth_switch(active, new_active)
 
+
 func change_quantity(id_gone: int):
 	var dead_hero = get_hero_by_id(id_gone)
-	var dead_cam: Camera2D = dead_hero.get_node("Camera2D") if dead_hero else null
+	var dead_cam = dead_hero.get_node("Camera2D")
 	var was_active: bool = (active == id_gone)
-
 	quantity_hero -= 1
-
+	
 	if dead_hero:
 		dead_hero.player_id = -1
-
+		dead_hero.is_transitioning = true
+		
 	for player in get_tree().get_nodes_in_group("hero"):
 		if player.player_id > id_gone:
 			player.player_id -= 1
-
+			
 	if was_active:
 		active = clampi(id_gone, 1, max(quantity_hero, 1))
-	else:
-		if active > id_gone:
-			active -= 1
-
+	elif active > id_gone:
+		active -= 1
+		
 	Events.who_active.emit(active)
-
+	
 	if quantity_hero <= 0 and quantity_for_victory != 0:
+		if dead_cam and dead_hero:
+			var saved_pos = dead_cam.global_position
+			dead_hero.remove_child(dead_cam)
+			add_child(dead_cam) 
+			dead_cam.top_level = true
+			dead_cam.global_position = saved_pos
+			dead_cam.enabled = true
+			dead_cam.make_current()
 		Events.lost.emit()
+		
 	elif quantity_for_victory == 0:
 		Events.all_win.emit()
 		if check:
 			check = false
 			Events.final_win.emit()
-
 	if was_active and quantity_hero > 0 and dead_cam and not switching:
 		smooth_switch_from_camera(dead_cam, active)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	if not body.is_in_group("hero"):
+		return
 	quantity_for_victory -= 1
 	Events.win.emit(active)
 
 func _on_dead_body_entered(body: Node2D) -> void:
-	Events.hero_gone.emit(body.player_id)
+	if body.is_in_group("hero") and body.player_id > 0:
+		Events.hero_gone.emit(body.player_id)
 	body.queue_free()
 
 func smooth_switch(old_id: int, new_id: int) -> void:
