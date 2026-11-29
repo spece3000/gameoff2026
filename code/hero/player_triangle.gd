@@ -2,9 +2,11 @@ extends "res://code/hero/player.gd"
 
 @onready var on_player_side1 = $ShapeCast2D2
 @onready var on_player_side2 = $ShapeCast2D3
+@onready var on_player_side3 = $ShapeCast2D4
+@onready var on_player_side4 = $ShapeCast2D5
 
 func can_jump() -> bool:
-	return !on_player_side1.is_colliding() and !on_player_side2.is_colliding()
+	return !on_player_side1.is_colliding() and !on_player_side2.is_colliding() and !on_player_side3.is_colliding() and !on_player_side4.is_colliding()
 
 func can_move() -> bool:
 	var casts = [on_player_side1, on_player_side2]

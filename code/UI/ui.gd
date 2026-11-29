@@ -75,15 +75,16 @@ func open_lost_menu():
 func _on_next_level_pressed() -> void:
 	if Globals.music_on:
 		ButtonUiSound.play()
-	var next_level := LevelManager.current_level
+	var playing_level := LevelManager.get_playing_level()
+	var next_level: int
+	if playing_level > 0:
+		next_level = playing_level + 1
+	else:
+		next_level = LevelManager.current_level
 	if next_level > LevelManager.max_level:
 		get_tree().change_scene_to_file.call_deferred("res://scene/globals/main_scene.tscn")
 		return
 	var level_to_load: String = LevelManager.load_level(next_level)
-	if level_to_load == "" or not FileAccess.file_exists(level_to_load):
-		push_warning("Level file not found: %s" % level_to_load)
-		get_tree().change_scene_to_file.call_deferred("res://scene/globals/main_scene.tscn")
-		return
 	get_tree().change_scene_to_file.call_deferred(level_to_load)
 
 func _on_hint_pressed() -> void:

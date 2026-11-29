@@ -34,6 +34,13 @@ region = Rect2(1918, 1280, 640, 640)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0b5ew"]
 texture = SubResource("AtlasTexture_4rvq1")
 
+[sub_resource type="InputEventKey" id="InputEventKey_awexh"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_kxsyq"]
+events = [SubResource("InputEventKey_awexh")]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b8mkl"]
 texture = ExtResource("4_enar0")
 
@@ -137,6 +144,7 @@ size_flags_horizontal = 8
 theme_override_styles/normal = SubResource("StyleBoxTexture_ultdp")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_n02ol")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0b5ew")
+shortcut = SubResource("Shortcut_kxsyq")
 
 [node name="hint" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1477971176]
 custom_minimum_size = Vector2(50, 50)

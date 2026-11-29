@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	if Input.is_action_just_pressed("switch_hero"):
+	if Input.is_action_just_pressed("switch_hero") or Input.is_action_just_pressed("switch_hero_back"):
 		velocity.x = 0
 	
 	move_and_slide()

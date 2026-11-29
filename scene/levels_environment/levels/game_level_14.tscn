@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://2qn2q5203ppv" path="res://scene/hero/player_triangle.tscn" id="6_vbh5k"]
 [ext_resource type="Texture2D" uid="uid://bdvobvbw1ia2s" path="res://assets/environment/tileset_ground_1.png" id="7_8p4dh"]
 [ext_resource type="Texture2D" uid="uid://c3igm18tyr6nh" path="res://assets/environment/tileset_ground_1-1.png" id="8_7y3b5"]
+[ext_resource type="PackedScene" uid="uid://r1fr7s5ao0q8" path="res://scene/hero/triangle.tscn" id="9_8p4dh"]
 [ext_resource type="PackedScene" uid="uid://csugqaby5unv1" path="res://scene/levels_environment/door.tscn" id="12_i7213"]
 [ext_resource type="PackedScene" uid="uid://gj8ojtwfvl2s" path="res://scene/levels_environment/button.tscn" id="13_eaoiu"]
 
@@ -130,11 +131,6 @@ position = Vector2(556, 356)
 
 [node name="UI" parent="." unique_id=165215059 instance=ExtResource("3_hc182")]
 
-[node name="active_environment" type="TileMapLayer" parent="." unique_id=928354847]
-scale = Vector2(0.2, 0.2)
-tile_map_data = PackedByteArray("AAALAAYAAQADAAEAAAAOAAYAAQADAAEAAAAXAAIAAQAAAAAAAAAXAAMAAQAAAAEAAAAXAAQAAQAAAAIAAAAYAAIAAQABAAAAAAAYAAMAAQABAAEAAAAFAAMAAAACAAAAAAAFAAQAAAACAAEAAAAGAAMAAAADAAAAAAAGAAQAAAADAAEAAAAHAAMAAAAEAAAAAAAHAAQAAAAEAAEAAAA=")
-tile_set = SubResource("TileSet_4edpx")
-
 [node name="Node2D" type="Node2D" parent="." unique_id=2147440622]
 script = ExtResource("5_i7213")
 quantity_for_victory = 1
@@ -151,6 +147,14 @@ position = Vector2(191, 408)
 
 [node name="player_triangle3" parent="Node2D" unique_id=479387091 instance=ExtResource("6_vbh5k")]
 position = Vector2(1311, 405)
+
+[node name="active_environment" type="TileMapLayer" parent="." unique_id=928354847]
+scale = Vector2(0.2, 0.2)
+tile_map_data = PackedByteArray("AAALAAYAAQADAAEAAAAOAAYAAQADAAEAAAAXAAIAAQAAAAAAAAAXAAMAAQAAAAEAAAAXAAQAAQAAAAIAAAAYAAIAAQABAAAAAAAYAAMAAQABAAEAAAAFAAMAAAACAAAAAAAFAAQAAAACAAEAAAAGAAMAAAADAAAAAAAGAAQAAAADAAEAAAAHAAMAAAAEAAAAAAAHAAQAAAAEAAEAAAA=")
+tile_set = SubResource("TileSet_4edpx")
+
+[node name="StaticBody2D" parent="." unique_id=749853199 instance=ExtResource("9_8p4dh")]
+position = Vector2(1428, 313)
 
 [node name="ground" type="TileMapLayer" parent="." unique_id=1451602163]
 scale = Vector2(0.2, 0.2)
